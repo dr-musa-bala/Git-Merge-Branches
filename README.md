@@ -1,146 +1,80 @@
----
+# Nautilus Git Branching and Merging Task
 
-# README: Creating a New Feature Branch in Nautilus Repository
+## 📌 Task Overview
+The Nautilus application development team is working on a project repository located at `/opt/media.git`.  
+This repository has already been cloned on the **Storage Server** at:
 
-## **Project Overview**
 
-The Nautilus development team maintains several repositories under `/usr/src/kodekloudrepos/`. One of these repositories, **`cluster`**, contains the official codebase for the Cluster application.
 
-Recently, the developers decided to implement new features in the application. To maintain code stability and support collaborative development, they wanted to create a separate branch for these features.
-
-**Objective:**
-Create a new branch `xfusioncorp_cluster` from the `master` branch without making any changes to the existing code.
+The DevOps team was assigned the task of creating a new feature branch, adding a file, merging it back into the master branch, and pushing the changes to the remote repository.
 
 ---
 
-## **Environment**
-
-* **Server:** Storage Server in Stratos DC (`ststor01`)
-* **Repository Path:** `/usr/src/kodekloudrepos/cluster`
-* **Base Branch:** `master`
-* **New Branch:** `xfusioncorp_cluster`
-* **Tools Required:** Git (installed via `yum` or pre-installed)
-* **Permissions:** Root access may be required to access `/usr/src/kodekloudrepos` directories.
+## 🎯 Objectives
+- Create a new branch named **xfusion** from the **master** branch  
+- Copy the file `/tmp/index.html` into the repository  
+- Add and commit the file on the **xfusion** branch  
+- Merge the **xfusion** branch into **master**  
+- Push changes to the remote repository for **both branches**
 
 ---
 
-## **Step-by-Step Procedure**
+## 🛠️ Prerequisites
+- Access to the **Storage Server** in Stratos DC
+- Git installed on the server
+- Repository already cloned at `/usr/src/kodekloudrepos/media`
 
-### 1. SSH into the Storage Server
+---
 
-Connect to the server where the repository resides:
+## 🚀 Step-by-Step Solution
 
+### 1️⃣ Navigate to the Repository
 ```bash
-ssh natasha@ststor01
-```
+cd /usr/src/kodekloudrepos/media
+2️⃣ Create and Switch to the New Branch
+git checkout -b xfusion
 
-> **Note:** Replace `natasha` with your username if different.
+3️⃣ Copy the Required File
+cp /tmp/index.html .
 
----
+4️⃣ Add and Commit the File
+git add index.html
+git commit -m "Add index.html file from /tmp"
 
-### 2. Switch to Root User (if required)
+5️⃣ Push the New Branch to Origin
+git push -u origin xfusion
 
-Some directories are owned by `root`. Switch to root to avoid permission issues:
-
-```bash
-sudo -i
-```
-
----
-
-### 3. Navigate to the Repository
-
-Change directory to the Cluster repository:
-
-```bash
-cd /usr/src/kodekloudrepos/cluster
-```
-
----
-
-### 4. Ensure You Are on the Master Branch
-
-Checkout the latest `master` branch to use as a base:
-
-```bash
+6️⃣ Switch Back to Master Branch
 git checkout master
-git pull origin master
-```
 
-> **Explanation:** This ensures the new branch is based on the most recent and stable code.
+7️⃣ Merge xfusion into Master
+git merge xfusion
 
----
+8️⃣ Push Master Branch to Origin
+git push origin master
 
-### 5. Create the New Branch
+✅ Final Result
 
-Create a new branch named `xfusioncorp_cluster` from `master`:
+The index.html file has been added successfully
 
-```bash
-git checkout -b xfusioncorp_cluster
-```
+The xfusion branch was created and pushed to the remote repository
 
-> **Explanation:** The `-b` flag creates a new branch and switches to it immediately.
----
+Changes were merged into the master branch
 
-### 6. Verify the New Branch
+Both branches are now up to date on the origin repository
 
-List all local branches to confirm creation:
+📚 Key Git Commands Used
 
-```bash
-git branch
-```
+git checkout -b – Create and switch to a new branch
 
-Expected output:
+git add – Stage changes
 
+git commit – Commit changes
 
-```
-  master
-* xfusioncorp_cluster
-```
+git merge – Merge branches
 
----
+git push – Push changes to remote repository
 
-### 7. Push the New Branch to Remote Repository
+🏁 Status
 
-To make the branch available for collaboration:
-
-```bash
-git push origin xfusioncorp_cluster
-```
-
-> **Note:** This step may be optional depending on the task validator requirements.
-
----
-
-## **Key Notes**
-
-* **Do Not Modify Code:** The task explicitly requires creating the branch **without changing any files**.
-* **Best Practice:** Creating feature branches allows developers to work on new features without affecting the stable `master` branch.
-* **Collaboration:** Other team members can now pull and work on `xfusioncorp_cluster` independently.
-
----
-
-## **Summary of Commands**
-
-```bash
-ssh natasha@ststor01
-sudo -i
-cd /usr/src/kodekloudrepos/cluster
-git checkout master
-git pull origin master
-git checkout -b xfusioncorp_cluster
-git branch
-git push origin xfusioncorp_cluster
-```
-
----
-
-## **Outcome**
-
-* A new branch `xfusioncorp_cluster` is created from `master`.
-* The branch exists locally and remotely (if pushed).
-* The `master` branch remains stable and unchanged.
-
----
-
-
+✔ Task completed successfully
